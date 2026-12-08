@@ -104,6 +104,7 @@ fun DonbangpaeRoot(vm: DonbangpaeViewModel) {
                         vm = vm,
                         plan = plan,
                         bigFont = bigFont,
+                        completedActions = completedActions,
                         phoneBillValue = phoneBill,
                         toast = toast
                     )

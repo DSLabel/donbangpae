@@ -44,6 +44,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.dslabel.donbangpae.DonbangpaeViewModel
+import com.dslabel.donbangpae.data.AffiliateMatcher
 import com.dslabel.donbangpae.data.BillingCycle
 import com.dslabel.donbangpae.data.Subscription
 import com.dslabel.donbangpae.data.SubscriptionCatalog
@@ -343,6 +344,12 @@ private fun SubscriptionDetail(
             }
             item {
                 DefendedCard(annual = sub.annualKrw)
+            }
+            item {
+                val offer = AffiliateMatcher.offerFor(sub)
+                AffiliateCard(offer) {
+                    if (offer.url != null) open(offer.url) else toast("${offer.title} — 제휴 연결 준비 중입니다")
+                }
             }
         }
         item {

@@ -45,6 +45,7 @@ fun SavingsScreen(
     vm: DonbangpaeViewModel,
     plan: Plan,
     bigFont: Boolean,
+    completedActions: Int,
     phoneBillValue: Int,
     toast: (String) -> Unit
 ) {
@@ -139,6 +140,12 @@ fun SavingsScreen(
         if (calculated || bill > 0) {
             item {
                 AffiliateCard(offer) { openOffer(offer) }
+            }
+        }
+
+        if (GrowthPolicy.shouldOfferLifetime(plan, completedActions)) {
+            item {
+                UpsellCard { toast("아래 요금제의 평생권 6,000원을 확인하세요") }
             }
         }
 
