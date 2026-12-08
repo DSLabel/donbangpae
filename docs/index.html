@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>돈방패 — 새는 구독료를 막는 앱</title>
+<meta name="description" content="결제 문자 한 줄로 구독을 찾아내고, 무료체험이 끝나기 하루 전에 알려 주는 안드로이드 앱. 구독 해지 가이드·통신비 절약 계산기 포함." />
+<style>
+  :root{
+    --navy:#0b1220; --panel:#141d2e; --panel2:#1b2740; --line:#2a3a55;
+    --mint:#2dd4bf; --gold:#fbbf24; --red:#f87171;
+    --text:#e8eef9; --dim:#93a4bf;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--navy);color:var(--text);
+       font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+       line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--mint);text-decoration:none}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:10px}
+  .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#2dd4bf,#0f766e);
+        display:grid;place-items:center;font-weight:900;color:#04211d;font-size:18px}
+  .brand{font-weight:800;font-size:19px;letter-spacing:-.02em}
+  .ver{margin-left:auto;font-size:12px;color:var(--dim);border:1px solid var(--line);
+       padding:3px 9px;border-radius:999px}
+  .hero{padding:46px 0 30px}
+  .eyebrow{color:var(--gold);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  h1{font-size:clamp(34px,6vw,54px);line-height:1.12;letter-spacing:-.035em;margin:12px 0 14px}
+  h1 em{font-style:normal;color:var(--mint)}
+  .lead{color:var(--dim);font-size:17px;max-width:620px}
+  .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:14px;
+       font-weight:700;font-size:15px;border:1px solid transparent}
+  .btn-primary{background:var(--mint);color:#052b26}
+  .btn-ghost{border-color:var(--line);color:var(--text);background:transparent}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:34px 0 8px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .stat b{display:block;font-size:24px;color:var(--mint)}
+  .stat span{font-size:12px;color:var(--dim)}
+  section{padding:38px 0;border-top:1px solid rgba(42,58,85,.6)}
+  h2{font-size:26px;letter-spacing:-.02em;margin:0 0 6px}
+  .sub{color:var(--dim);margin:0 0 22px;font-size:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+  .card h3{margin:0 0 8px;font-size:16px}
+  .card p{margin:0;color:var(--dim);font-size:13.5px}
+  .tag{display:inline-block;font-size:11px;font-weight:700;color:var(--mint);
+       background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.35);
+       border-radius:999px;padding:2px 9px;margin-bottom:10px}
+  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .plan{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;position:relative}
+  .plan.best{border-color:var(--gold);box-shadow:0 0 0 1px rgba(251,191,36,.35) inset}
+  .plan .name{font-weight:800;font-size:16px}
+  .plan .price{font-size:26px;font-weight:800;margin:8px 0 2px;color:var(--gold)}
+  .plan .per{font-size:12px;color:var(--dim)}
+  .plan ul{margin:14px 0 0;padding:0;list-style:none;font-size:13px;color:var(--dim)}
+  .plan li{margin:6px 0}
+  .plan li::before{content:"✓";color:var(--mint);margin-right:7px;font-weight:800}
+  .best-badge{position:absolute;top:-10px;right:14px;background:var(--gold);color:#241a00;
+              font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px}
+  ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+  ol.steps li{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 16px 16px 54px;position:relative}
+  ol.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:15px;
+      width:26px;height:26px;border-radius:50%;background:rgba(45,212,191,.15);color:var(--mint);
+      font-weight:800;font-size:13px;display:grid;place-items:center}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:700;font-size:14px}
+  details p{color:var(--dim);font-size:13.5px;margin:10px 0 0}
+  footer{padding:30px 0 50px;color:var(--dim);font-size:12.5px;border-top:1px solid rgba(42,58,85,.6)}
+  code{background:var(--panel2);padding:2px 6px;border-radius:6px;font-size:12.5px}
+  .note{font-size:12px;color:var(--dim);margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">₩</div>
+    <div class="brand">돈방패</div>
+    <div class="ver">v1.0.0 · Android</div>
+  </header>
+
+  <div class="hero">
+    <div class="eyebrow">구독 해지 · 고정비 차단</div>
+    <h1>나도 모르게 나가는 돈,<br /><em>문자 한 줄로</em> 막습니다.</h1>
+    <p class="lead">
+      카드 결제 문자를 붙여넣으면 구독을 찾아내고, 무료체험이 끝나기 하루 전에 알려 줍니다.
+      27개 서비스의 공식 해지 페이지와 3단계 안내까지 — 설치하고 5분이면 정리 끝.
+    </p>
+    <div class="cta">
+      <a class="btn btn-primary" href="../releases/DONBANGPAE.apk" download>APK 내려받기</a>
+      <a class="btn btn-ghost" href="#pricing">요금제 보기</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>27개</b><span>해지 가이드 내장 서비스</span></div>
+      <div class="stat"><b>D-1</b><span>무료체험 만료 하루 전 알림</span></div>
+      <div class="stat"><b>0</b><span>서버 전송 · 계정 없음</span></div>
+    </div>
+  </div>
+
+  <section>
+    <h2>새는 돈을 막는 네 가지</h2>
+    <p class="sub">모두 기기 안에서 동작합니다. 로그인도, 서버도 없습니다.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">자동 추출</span>
+        <h3>결제 문자 → 구독 목록</h3>
+        <p>"유튜브프리미엄 14,900원 승인 (잔액 1,234,567원)" 같은 문자에서 서비스와 결제액만 골라냅니다.
+           잔액·할인 금액은 무시하고, 달러 결제는 원으로 환산합니다. 여러 줄을 한 번에 붙여넣어도 됩니다.</p>
+      </div>
+      <div class="card">
+        <span class="tag">무료체험</span>
+        <h3>끝나기 하루 전에 알림</h3>
+        <p>7·14·30일 체험을 등록하면 만료 하루 전 오전 9시에 알려 드립니다.
+           휴대폰을 껐다 켜도 예약이 살아 있고, 지금 바로 울리는 미리보기 버튼도 있습니다.</p>
+      </div>
+      <div class="card">
+        <span class="tag">해지</span>
+        <h3>공식 페이지로 바로</h3>
+        <p>넷플릭스·유튜브·쿠팡와우·티빙·멜론·ChatGPT 등 27개 서비스의 공식 해지 주소와
+           누구나 따라 할 수 있는 3단계 안내. 구글플레이 정기결제는 한 번에 관리 화면으로.</p>
+      </div>
+      <div class="card">
+        <span class="tag">절약</span>
+        <h3>통신비까지 계산</h3>
+        <p>지금 내는 휴대폰 요금을 넣으면 알뜰폰 전환 시 월·연·3년 절약액을 보여 줍니다.
+           해지한 구독의 연간 방어 금액은 성적표로 만들어 카톡에 공유할 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2>요금제</h2>
+    <p class="sub">정리하는 기능은 무료. 더 편하게 쓰고 싶을 때만 결제합니다.</p>
+    <div class="plans">
+      <div class="plan">
+        <div class="name">무료</div>
+        <div class="price">0원</div>
+        <div class="per">영원히</div>
+        <ul>
+          <li>구독 정리·해지 가이드 전체</li>
+          <li>결제 문자 자동 추출</li>
+          <li>무료체험 알림 1개</li>
+          <li>통신비 절약 계산기</li>
+          <li>배너·타이밍 광고 / 맞춤 제휴</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <div class="name">월간 Pro</div>
+        <div class="price">1,500원</div>
+        <div class="per">월 결제 · 언제든 해지</div>
+        <ul>
+          <li>무료체험 알림 무제한</li>
+          <li>무료 요금제 기능 전부</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <div class="name">연간 패스</div>
+        <div class="price">3,500원</div>
+        <div class="per">1년 · 월 291원 꼴</div>
+        <ul>
+          <li>무료체험 알림 무제한</li>
+          <li>월간 Pro보다 58% 저렴</li>
+        </ul>
+      </div>
+      <div class="plan best">
+        <span class="best-badge">추천</span>
+        <div class="name">평생권</div>
+        <div class="price">6,000원</div>
+        <div class="per">1회 결제 · 평생</div>
+        <ul>
+          <li>광고 완전 제거</li>
+          <li>무료체험 알림 무제한 (평생)</li>
+          <li>이후 추가 결제 없음</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">※ v1.0.0은 스토어 정식 출시 전 빌드로, 인앱결제가 아직 연결되지 않았습니다. 요금제 화면은 가격·혜택 안내만 하며 어떤 금액도 청구하지 않습니다.</p>
+  </section>
+
+  <section>
+    <h2>5분 사용법</h2>
+    <p class="sub">가입도, 카드 등록도 필요 없습니다.</p>
+    <ol class="steps">
+      <li>카드사·통신사 결제 문자를 복사해 <b>문자</b> 탭에 붙여넣습니다.</li>
+      <li>찾아낸 구독을 확인하고 <b>구독 목록에 추가</b>를 누릅니다.</li>
+      <li>무료체험이 있다면 <b>무료체험</b> 탭에서 기간을 등록합니다. 하루 전에 알림이 갑니다.</li>
+      <li>구독을 누르면 <b>3단계 해지 가이드</b>와 공식 페이지가 열립니다. 해지 후 <b>해지 완료</b>를 체크하세요.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>자주 묻는 질문</h2>
+    <details><summary>문자 내용이 어디로 전송되나요?</summary>
+      <p>어디에도 보내지 않습니다. 분석은 전부 기기 안에서 이루어지고, 결과는 앱의 로컬 저장소에만 남습니다. 계정도 서버도 없습니다.</p></details>
+    <details><summary>무료체험 알림이 안 와요.</summary>
+      <p>Android 13 이상에서는 알림 권한이 필요합니다. 앱 첫 실행 때 뜨는 권한을 허용하고, 휴대폰 설정 &gt; 알림 &gt; 돈방패가 켜져 있는지 확인해 주세요. 절전 모드가 강하면 알림이 몇 분 늦을 수 있습니다.</p></details>
+    <details><summary>달러로 결제한 구독은 얼마로 보이나요?</summary>
+      <p>환율 1,400원을 기준으로 환산해 "환산" 표시를 붙입니다. 실제 카드 청구액은 환율과 해외결제 수수료에 따라 달라집니다.</p></details>
+    <details><summary>구독을 끊으면 앱이 자동으로 해지해 주나요?</summary>
+      <p>아니요. 각 서비스의 공식 페이지로 이동해 주고, 단계별로 안내합니다. 해지 확정은 그 서비스에서 직접 해야 하며, 앱은 "해지 완료" 체크로 방어 금액을 기록합니다.</p></details>
+    <details><summary>기기를 바꾸면 기록이 남나요?</summary>
+      <p>기록은 기기에만 저장되어 백업되지 않습니다(개인정보 보호를 위한 선택). 새 기기에서는 문자를 다시 붙여넣어 주세요.</p></details>
+  </section>
+
+  <footer>
+    <div><b>돈방패 v1.0.0</b> · com.dslabel.donbangpae · DS Label</div>
+    <div style="margin-top:6px">문의: <a href="https://github.com/DSLabel">github.com/DSLabel</a> · 개인정보: 구독 기록은 기기 안에만 저장됩니다.</div>
+  </footer>
+</div>
+</body>
+</html>

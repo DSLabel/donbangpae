@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">돈방패</string>
+    <string name="app_tagline">새는 고정비를 막는 구독 해지·차단 앱</string>
+    <string name="channel_trial_name">무료체험 만료 알림</string>
+</resources>
